@@ -1,0 +1,34 @@
+{
+  "prefixes": {
+    "ex": "http://example.org/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "mappings": [
+    {
+      "name": "PersonMapping",
+      "logicalSource": {
+        "jsonpath": "people"
+      },
+      "subject": "http://example.org/{id}",
+      "po": [
+        {
+          "p": "rdf:type@iri",
+          "o": "http://example.org/Person@iri"
+        },
+        {
+          "p": "http://example.org/name",
+          "o": "$.name"
+        },
+        {
+          "p": "http://example.org/age",
+          "o": "$.age^^xsd:integer"
+        },
+        {
+          "p": "http://example.org/label",
+          "o": "$.labels.fr@fr"
+        }
+      ]
+    }
+  ]
+}
